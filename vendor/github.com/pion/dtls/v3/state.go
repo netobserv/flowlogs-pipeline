@@ -5,6 +5,7 @@ package dtls
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"encoding/gob"
 	"errors"
 	"sync/atomic"
@@ -13,7 +14,7 @@ import (
 	"github.com/pion/dtls/v3/pkg/crypto/prf"
 	"github.com/pion/dtls/v3/pkg/crypto/signaturehash"
 	"github.com/pion/dtls/v3/pkg/protocol/handshake"
-	"github.com/pion/transport/v4/replaydetector"
+	"github.com/pion/transport/v5/replaydetector"
 )
 
 // State holds the dtls connection state and implements both encoding.BinaryMarshaler and
@@ -67,6 +68,13 @@ type State struct {
 	localVerifyData            []byte                    // cached VerifyData
 	localKeySignature          []byte                    // cached keySignature
 	peerCertificatesVerified   bool
+
+	// Server-side client flight progress, reset when starting a handshake.
+	clientKeyExchange     *handshake.MessageClientKeyExchange
+	clientFlightProcessed bool
+
+	// Binds the core ClientHello parameters across HelloVerifyRequest (RFC 6347).
+	initialClientHelloHash [sha256.Size]byte
 
 	replayDetector []replaydetector.ReplayDetector
 
