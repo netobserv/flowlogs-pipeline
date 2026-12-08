@@ -106,7 +106,7 @@ jobs:
 
             To deploy this build, run from the operator repo, assuming the operator is running:
             \`\`\`bash
-            USER=netobserv VERSION=${shortSHA} make set-flp-image
+            IMAGE_ORG=netobserv VERSION=${shortSHA} make set-flp-image
             \`\`\`
             `
             })
