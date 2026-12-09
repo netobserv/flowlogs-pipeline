@@ -1,6 +1,8 @@
 package proxy
 
 import (
+	"encoding/json"
+	"fmt"
 	"os"
 	"strings"
 	"testing"
@@ -8,6 +10,44 @@ import (
 
 	"github.com/stretchr/testify/require"
 )
+
+func TestRequestIDScopesCounterAcrossRouterRestarts(t *testing.T) {
+	data, err := os.ReadFile("testdata/openshift.log")
+	require.NoError(t, err)
+	line := strings.Split(strings.TrimSpace(string(data)), "\n")[0]
+	_, payload, found := strings.Cut(line, HAProxyPrefix)
+	require.True(t, found)
+	// Simulate counter resets, process-ID reuse and distinct router instances.
+	// Repeating every component deliberately repeats the deduplication key.
+	seen := map[string]bool{}
+	for _, tc := range []struct {
+		instance, process, counter, requestTime, localTime string
+	}{
+		{"router-a", "37", "12", "09/Dec/2026:12:00:00 +0000", "09/Dec/2026:12:00:00.100"},
+		{"router-a", "37", "12", "09/Dec/2026:12:00:00 +0000", "09/Dec/2026:12:00:00.101"},
+		{"router-a", "38", "12", "09/Dec/2026:12:00:00 +0000", "09/Dec/2026:12:00:00.100"},
+		{"router-b", "37", "12", "09/Dec/2026:12:00:00 +0000", "09/Dec/2026:12:00:00.100"},
+		{"router-a", "37", "13", "09/Dec/2026:12:00:00 +0000", "09/Dec/2026:12:00:00.100"},
+	} {
+		t.Run(tc.instance+"/"+tc.process+"/"+tc.counter+"/"+tc.localTime, func(t *testing.T) {
+			var input map[string]string
+			require.NoError(t, json.Unmarshal([]byte(payload), &input))
+			input["instance"], input["process"], input["request_id"] = tc.instance, tc.process, tc.counter
+			input["request_time"], input["request_time_local"] = tc.requestTime, tc.localTime
+			encoded, err := json.Marshal(input)
+			require.NoError(t, err)
+			record, err := DecodeHAProxy(append([]byte(HAProxyPrefix), encoded...), time.Now())
+			require.NoError(t, err)
+			id := record["ProxyRequestID"].(string)
+			require.Equal(t, fmt.Sprintf("%s/%s/%s/%d", tc.instance, tc.process, tc.counter, record["ProxyStartMs"]), id)
+			require.False(t, seen[id])
+			seen[id] = true
+			repeated, err := DecodeHAProxy(append([]byte(HAProxyPrefix), encoded...), time.Now().Add(time.Hour))
+			require.NoError(t, err)
+			require.Equal(t, id, repeated["ProxyRequestID"], "reception time must not change request identity")
+		})
+	}
+}
 
 func TestOpenShiftLogs(t *testing.T) {
 	// Captured from HTTP, edge and reencrypt routes on OpenShift 4.22.20,
