@@ -1,4 +1,4 @@
-package decode
+package flows
 
 import (
 	"crypto/tls"
@@ -8,7 +8,7 @@ import (
 
 	"github.com/netobserv/flowlogs-pipeline/pkg/config"
 	"github.com/netobserv/netobserv-ebpf-agent/pkg/model"
-	"github.com/netobserv/netobserv-ebpf-agent/pkg/pbflow"
+	"github.com/netobserv/netobserv-ebpf-agent/pkg/pb/flow"
 	"github.com/netobserv/netobserv-ebpf-agent/pkg/utils"
 	"github.com/netobserv/netobserv-ebpf-agent/pkg/utils/networkevents"
 

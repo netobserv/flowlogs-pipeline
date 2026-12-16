@@ -19,8 +19,8 @@ import (
 	"github.com/netobserv/flowlogs-pipeline/pkg/pipeline/write"
 	"github.com/netobserv/flowlogs-pipeline/pkg/test"
 	"github.com/netobserv/flowlogs-pipeline/pkg/utils"
-	"github.com/netobserv/netobserv-ebpf-agent/pkg/decode"
-	"github.com/netobserv/netobserv-ebpf-agent/pkg/pbflow"
+	"github.com/netobserv/netobserv-ebpf-agent/pkg/decode/flows"
+	pbflow "github.com/netobserv/netobserv-ebpf-agent/pkg/pb/flow"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/vmware/go-ipfix/pkg/collector"
@@ -265,7 +265,7 @@ func TestIPFIXFlowWithEnterpriseID(t *testing.T) {
 
 	for i, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			flow := decode.PBFlowToMap(&fullPBFlow)
+			flow := flows.PBFlowToMap(&fullPBFlow)
 			for k, v := range tt.addFields {
 				flow[k] = v
 			}
@@ -378,7 +378,7 @@ func TestIPFIXFlowWithoutEnterpriseID(t *testing.T) {
 
 	for i, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			flow := decode.PBFlowToMap(&fullPBFlow)
+			flow := flows.PBFlowToMap(&fullPBFlow)
 			for k, v := range tt.addFields {
 				flow[k] = v
 			}
@@ -439,7 +439,7 @@ func TestIPFIXFlowWithoutEnterpriseID(t *testing.T) {
 func TestICMPIPFIXFlow(t *testing.T) {
 	cp := startCollector(t)
 
-	flow := decode.PBFlowToMap(&icmpPBFlow)
+	flow := flows.PBFlowToMap(&icmpPBFlow)
 
 	writer, err := write.NewWriteIpfix(config.StageParam{
 		Write: &config.Write{
@@ -602,7 +602,7 @@ func TestIngestEnriched(t *testing.T) {
 
 	go ic.Ingest(forwarded)
 
-	flow := decode.PBFlowToMap(&fullPBFlow)
+	flow := flows.PBFlowToMap(&fullPBFlow)
 
 	// Convert TCP flags
 	flow["Flags"] = utils.DecodeTCPFlags(uint(fullPBFlow.Flags))
@@ -691,7 +691,7 @@ func TestIPFIXReconnect(t *testing.T) {
 	cp := startCollectorOnAddr(t, ip1, port)
 	received := cp.drain()
 
-	flow := decode.PBFlowToMap(&fullPBFlow)
+	flow := flows.PBFlowToMap(&fullPBFlow)
 
 	writer, err := write.NewWriteIpfix(config.StageParam{
 		Write: &config.Write{
