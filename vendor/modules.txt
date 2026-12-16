@@ -282,7 +282,7 @@ github.com/netobserv/loki-client-go/pkg/http
 github.com/netobserv/loki-client-go/pkg/labelutil
 github.com/netobserv/loki-client-go/pkg/metrics
 github.com/netobserv/loki-client-go/pkg/urlutil
-# github.com/netobserv/netobserv-ebpf-agent v1.12.0-community.0.20261215080756-203b3c579a5b
+# github.com/netobserv/netobserv-ebpf-agent v1.12.0-community.0.20261216133846-7879e25bb9dd
 ## explicit; go 1.26.0
 github.com/netobserv/netobserv-ebpf-agent/pkg/decode/flows
 github.com/netobserv/netobserv-ebpf-agent/pkg/ebpf/flows
@@ -360,7 +360,7 @@ github.com/pkg/errors
 # github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
 ## explicit
 github.com/pmezard/go-difflib/difflib
-# github.com/prometheus/client_golang v1.25.0 => github.com/prometheus/client_golang v1.24.2-0.20261029143915-315e02064a4f
+# github.com/prometheus/client_golang v1.24.2-0.20261029143915-315e02064a4f
 ## explicit; go 1.26.0
 github.com/prometheus/client_golang/internal/github.com/golang/gddo/httputil
 github.com/prometheus/client_golang/internal/github.com/golang/gddo/httputil/header
@@ -1322,4 +1322,3 @@ sigs.k8s.io/structured-merge-diff/v6/value
 ## explicit; go 1.22
 sigs.k8s.io/yaml
 # github.com/vmware/go-ipfix => github.com/jotak/go-ipfix v0.0.0-20261027094647-4e2ab85ff333
-# github.com/prometheus/client_golang => github.com/prometheus/client_golang v1.24.2-0.20261029143915-315e02064a4f

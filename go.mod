@@ -18,10 +18,10 @@ require (
 	github.com/mitchellh/mapstructure v1.5.0
 	github.com/netobserv/gopipes v0.3.0
 	github.com/netobserv/loki-client-go v0.0.0-20261016170512-ae02d81d4a88
-	github.com/netobserv/netobserv-ebpf-agent v1.12.0-community.0.20261215080756-203b3c579a5b
+	github.com/netobserv/netobserv-ebpf-agent v1.12.0-community.0.20261216133846-7879e25bb9dd
 	github.com/netsampler/goflow2 v1.3.8
 	github.com/pkg/errors v0.9.1
-	github.com/prometheus/client_golang v1.25.0
+	github.com/prometheus/client_golang v1.24.2-0.20261029143915-315e02064a4f
 	github.com/prometheus/client_model v0.6.3
 	github.com/prometheus/common v0.74.0
 	github.com/segmentio/kafka-go v0.4.51
@@ -156,6 +156,3 @@ require (
 )
 
 replace github.com/vmware/go-ipfix => github.com/jotak/go-ipfix v0.0.0-20261027094647-4e2ab85ff333
-
-// Temporary replace to keep the TTL work, which is not yet in 1.25 (v1.24.2-0.20261029143915-315e02064a4f > v1.25.0)
-replace github.com/prometheus/client_golang => github.com/prometheus/client_golang v1.24.2-0.20261029143915-315e02064a4f

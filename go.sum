@@ -188,8 +188,8 @@ github.com/netobserv/gopipes v0.3.0 h1:IYmPnnAVCdSK7VmHmpFhrVBOEm45qpgbZmJz1sSW+
 github.com/netobserv/gopipes v0.3.0/go.mod h1:N7/Gz05EOF0CQQSKWsv3eof22Cj2PB08Pbttw98YFYU=
 github.com/netobserv/loki-client-go v0.0.0-20261016170512-ae02d81d4a88 h1:8pyM/n73aWAfZC6rbTDy0lXX5BFxK5UdcZkSgVf4Zks=
 github.com/netobserv/loki-client-go v0.0.0-20261016170512-ae02d81d4a88/go.mod h1:KQd6MDpKzximrji54gGFh/EoKYx7NYIUunZ3Jce4Rsg=
-github.com/netobserv/netobserv-ebpf-agent v1.12.0-community.0.20261215080756-203b3c579a5b h1:UUEm0numDLZR3cMPpTPZkcDpoDEJxtk45eRdIUHjcio=
-github.com/netobserv/netobserv-ebpf-agent v1.12.0-community.0.20261215080756-203b3c579a5b/go.mod h1:vrSus4vVfao1uG2zXwTn0CDDRJXp3HsiOBTe5j4RfxE=
+github.com/netobserv/netobserv-ebpf-agent v1.12.0-community.0.20261216133846-7879e25bb9dd h1:n8g6QVx7EWXZ2TpqotqIIFtqDmOJJzf6IL460QttQiE=
+github.com/netobserv/netobserv-ebpf-agent v1.12.0-community.0.20261216133846-7879e25bb9dd/go.mod h1:LbM+72U5VYUU7LlfhkY+r6eYEn1vjhJWfb0OQaY+aSY=
 github.com/netsampler/goflow2 v1.3.8 h1:RPQRFy+diYIQSPEobanI0mE6s/HxYrCATaiXJrvNlxg=
 github.com/netsampler/goflow2 v1.3.8/go.mod h1:sdklMQYJojc2Q8VuC+yzS+9r2hK+VrDgDM81CEP0psw=
 github.com/onsi/ginkgo/v2 v2.27.2 h1:LzwLj0b89qtIy6SSASkzlNvX6WktqurSHwkk2ipF/Ns=
