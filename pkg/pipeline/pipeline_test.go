@@ -34,7 +34,7 @@ import (
 	"github.com/netobserv/flowlogs-pipeline/pkg/pipeline/write"
 	"github.com/netobserv/flowlogs-pipeline/pkg/test"
 	grpc "github.com/netobserv/netobserv-ebpf-agent/pkg/grpc/flow"
-	"github.com/netobserv/netobserv-ebpf-agent/pkg/pbflow"
+	pbflow "github.com/netobserv/netobserv-ebpf-agent/pkg/pb/flow"
 	"github.com/sirupsen/logrus"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -276,7 +276,7 @@ func BenchmarkPipeline(b *testing.B) {
 	if t.Failed() {
 		b.Fatalf("unexpected error loading config")
 	}
-	for n := 0; n < b.N; n++ {
+	for b.Loop() {
 		b.StopTimer()
 		p, err := NewPipeline(cfg)
 		if err != nil {
